@@ -86,17 +86,16 @@ def recognize_number(image):
         interpolation=cv2.INTER_CUBIC
     )
 
-    results = reader.readtext(gray_plate)
+ocr_text = pytesseract.image_to_string(
+        gray_plate,
+        config="--psm 7"
+    )
 
     detected = []
+    cleaned = re.sub(r"[^A-Z0-9]", "", ocr_text.upper())
 
-    for result in results:
-        text = result[1].upper()
-        cleaned = re.sub(r"[^A-Z0-9]", "", text)
-
-        if cleaned:
-            detected.append(cleaned)
-
+    if cleaned:
+        detected.append(cleaned)
     return " ".join(detected), plate
 
 
