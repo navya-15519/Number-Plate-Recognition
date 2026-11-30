@@ -5,7 +5,7 @@ import uuid
 import base64
 
 import cv2
-import easyocr
+import pytesseract 
 import numpy as np
 
 from flask import Flask, render_template, request, jsonify
