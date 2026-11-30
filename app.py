@@ -22,11 +22,6 @@ app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
 
 ALLOWED_EXTENSIONS = {"jpg", "jpeg", "png", "webp"}
 
-print("Loading OCR model...")
-reader = easyocr.Reader(["en"], gpu=False)
-print("OCR model loaded!")
-
-
 def allowed_file(filename):
     return (
         "." in filename
