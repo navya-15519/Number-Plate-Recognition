@@ -1,4 +1,3 @@
-
 import os
 import re
 import uuid
@@ -86,8 +85,7 @@ def recognize_number(image):
         interpolation=cv2.INTER_CUBIC
     )
 
-    ocr_text = 
-pytesseract.image_to_string(
+    ocr_text = pytesseract.image_to_string(
         gray_plate,
         config="--psm 7"
     )
